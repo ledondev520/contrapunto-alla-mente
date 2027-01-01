@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { canonOverCantus, fittingSetups } from '../src/taneyev/canon-over-cantus.js';
+import { canonOverCantus, fittingSetups, tailKey } from '../src/taneyev/canon-over-cantus.js';
 import { checkCanon } from '../src/taneyev/canon-check.js';
 import { propostaChoices, imaginaryCantus } from '../src/taneyev/imaginary-cantus.js';
 import { ORDERS, setupFor } from '../src/taneyev/canon-voices.js';
@@ -13,6 +13,10 @@ const R_CF_P = ORDERS[0];
 
 /** The page's default: R / CF / P, risposta a 12th above, three bars later. */
 const DEFAULT = setupFor({ cantus: FUX, order: R_CF_P, size: 11, delay: 3 });
+
+test('the search key retains the note just before the delay window', () => {
+  assert.equal(tailKey([0, 1, 2, 3, 4], 2), '1 2 3 4');
+});
 
 test('the default setup has a whole-note canon over Fux’s Dorian cantus', () => {
   const canon = canonOverCantus(DEFAULT);
