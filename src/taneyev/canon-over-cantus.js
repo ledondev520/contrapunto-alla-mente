@@ -15,7 +15,7 @@
 // Of every proposta that passes, the smoothest is kept. Elaborating the
 // framework with faster notes (step 7) is left to the composer.
 //
-// The search keeps, for each possible run of the last delay + 1 proposta
+// The search keeps, for each possible run of the last delay + 2 proposta
 // notes, only the cheapest proposta so far: every check and cost below looks
 // no further back than that, so nothing better is thrown away.
 
@@ -58,8 +58,12 @@ function barCost(proposta, setup, bar) {
   return move + contourCost(proposta, bar) + edgeCost(proposta, setup, bar);
 }
 
-/** The key the search keeps one proposta for: its last delay + 1 notes. */
-const tailKey = (proposta, delay) => proposta.slice(-(delay + 1)).join(' ');
+/**
+ * The key must include the note checked one bar before the delay window. The
+ * motion check at bar k compares the risposta in bar k - 1, which reaches the
+ * proposta at k - delay - 1.
+ */
+export const tailKey = (proposta, delay) => proposta.slice(-(delay + 2)).join(' ');
 
 /**
  * The smoothest proposta over the cantus, or null if none exists.
